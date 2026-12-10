@@ -1,0 +1,54 @@
+@php $u = config('university'); @endphp
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@yield('title', 'Home') | {{ $u['name'] }}</title>
+<meta name="description" content="@yield('desc', 'Igbinedion University, Okada, Edo State - a leading private university in Nigeria.')">
+<meta name="theme-color" content="#0b2f5e">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32x32.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+<link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
+<script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}" defer></script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+    <span>&#9742; {{ $u['phone'] }}</span><span>&#9993; {{ $u['email'] }}</span>
+    <nav class="quick" aria-label="Quick links">@foreach($u['quick'] as $l => $h)<a href="{{ $h }}">{{ $l }}</a>@endforeach</nav>
+    <a class="fees" href="{{ route('page', 'admission') }}">Fees structure</a>
+</div></div>
+
+<header class="hd"><div class="wrap bar">
+    <a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/logo-header.png') }}" width="195" height="50" alt="Igbinedion University, Okada - Nigeria's premier and leading private university"></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Main"><ul>
+        <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Home</a></li>
+        <li><a href="{{ route('page', 'about-us') }}">About Us</a></li>
+        <li><a href="{{ route('page', 'admission') }}">Admission</a></li>
+        <li class="has"><a href="{{ route('page', 'academics') }}" class="{{ request()->routeIs('department') ? 'on' : '' }}">Academics</a><button class="sub-t" aria-label="Toggle submenu">&#9662;</button>
+            <ul class="dd">
+            @foreach($u['faculties'] as $fs => $f)
+                <li class="has"><a href="{{ route('home') }}#{{ $fs }}">{{ $f['name'] }}</a><button class="sub-t" aria-label="Toggle submenu">&#9662;</button>
+                    <ul class="dd2">@foreach($f['departments'] as $ds => $dn)<li><a href="{{ route('department', [$fs, $ds]) }}">{{ $dn }}</a></li>@endforeach</ul>
+                </li>
+            @endforeach
+            </ul>
+        </li>
+        <li><a href="{{ route('page', 'research') }}">Research and Innovation</a></li>
+        <li><a href="{{ route('page', 'library') }}">Library</a></li>
+        <li><a href="{{ route('page', 'contact') }}">Contact</a></li>
+    </ul></nav>
+</div></header>
+
+<main>@yield('content')</main>
+
+<footer class="ft"><div class="wrap fg">
+    <div><img class="crest" src="{{ asset('images/crest.png') }}" width="64" height="64" alt="Igbinedion University crest" loading="lazy"><h4>{{ $u['name'] }}</h4><p>{{ $u['address'] }}</p><p>{{ $u['phone'] }}</p><p>{{ $u['email'] }}</p></div>
+    <div><h4>Quick Links</h4>@foreach($u['quick'] as $l => $h)<a href="{{ $h }}">{{ $l }}</a>@endforeach</div>
+    <div><h4>Explore</h4><a href="{{ route('page', 'about-us') }}">About Us</a><a href="{{ route('page', 'admission') }}">Admission</a><a href="{{ route('page', 'research') }}">Research</a><a href="{{ route('page', 'library') }}">Library</a></div>
+</div><p class="copy">&copy; {{ date('Y') }} {{ $u['name'] }}. All rights reserved.</p></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Report security issues responsibly.
+Contact: mailto:admissions@iuokada.edu.ng
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: en
