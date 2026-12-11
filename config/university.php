@@ -16,7 +16,7 @@ return [
 
     // Photos are in public/images/slides/. A brand gradient shows if one is missing.
     'slides' => [
-        ['img' => 'images/slides/2.jpg', 'title' => 'Eight NUC-Accredited Programmes', 'text' => 'From Economics and Mass Communication to English, Theatre Arts and International Relations, up to PhD level.', 'cta' => 'Explore Programmes'],
+        ['img' => 'images/slides/2.jpg', 'title' => 'College of Arts and Social Sciences', 'text' => 'One of the five pioneer colleges of Igbinedion University, Okada, with eight NUC-accredited programmes.', 'cta' => 'Explore Programmes'],
         ['img' => 'images/slides/3.jpg', 'title' => 'Postgraduate Study from PGD to PhD', 'text' => 'Most of our departments offer postgraduate programmes, taught by over 52 professors and lecturers.', 'cta' => 'Start Your Application'],
     ],
 
