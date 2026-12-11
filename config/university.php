@@ -1,5 +1,5 @@
 <?php
-// Edit this file to change menus, slides, departments, highlights and page text.
+// Edit this file to change menus, the home page photo, departments, highlights and page text.
 // Content and photos come from https://cass.iuokada.edu.ng/ and the University site, https://iuokada.edu.ng/
 return [
     'name' => 'College of Arts and Social Sciences',
@@ -14,10 +14,13 @@ return [
         'Contact the University' => 'https://www.iuokada.edu.ng/contact-us/',
     ],
 
-    // Photos are in public/images/slides/. A brand gradient shows if one is missing.
-    'slides' => [
-        ['img' => 'images/slides/2.jpg', 'title' => 'College of Arts and Social Sciences', 'text' => 'One of the five pioneer colleges of Igbinedion University, Okada, with eight NUC-accredited programmes.', 'cta' => 'Explore Programmes'],
-        ['img' => 'images/slides/3.jpg', 'title' => 'Postgraduate Study from PGD to PhD', 'text' => 'Most of our departments offer postgraduate programmes, taught by over 52 professors and lecturers.', 'cta' => 'Start Your Application'],
+    // Top of the home page. 'photo' is a file in public/images/photos (.webp, no extension).
+    'hero' => [
+        'photo' => 'hero',
+        'alt' => 'The College of Arts and Social Sciences building, white with blue columns and a red roof',
+        'title' => 'College of Arts and Social Sciences',
+        'text' => 'One of the five pioneer colleges of Igbinedion University, Okada, with eight NUC-accredited programmes.',
+        'cta' => 'Explore Programmes',
     ],
 
     'dean' => [

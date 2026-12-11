@@ -2,14 +2,9 @@
 @section('title', 'Home')
 @section('content')
 @php $dean = config('university.dean'); $facs = config('university.faculties'); $ph = fn ($n) => asset("images/photos/$n.webp"); @endphp
-<section class="hero" aria-label="Featured">
-    @foreach($slides as $k => $s)
-    <div class="sl {{ $k ? '' : 'on' }}" data-img="{{ asset($s['img']) }}">
-        <div class="cap wrap"><p class="h">{{ $s['title'] }}</p><p>{{ $s['text'] }}</p><a class="btn" href="{{ route('page', $k === 0 ? 'academics' : 'admission') }}">{{ $s['cta'] }}</a></div>
-    </div>
-    @endforeach
-    <button class="ar prev" aria-label="Previous slide">&#8249;</button><button class="ar next" aria-label="Next slide">&#8250;</button>
-    <div class="dots">@foreach($slides as $k => $s)<button class="dot {{ $k ? '' : 'on' }}" aria-label="Slide {{ $k + 1 }}"></button>@endforeach</div>
+<section class="hero">
+    <img src="{{ $ph($hero['photo']) }}" alt="{{ $hero['alt'] }}" fetchpriority="high">
+    <div class="cap wrap"><h1 class="h">{{ $hero['title'] }}</h1><p>{{ $hero['text'] }}</p><a class="btn" href="{{ route('page', 'academics') }}">{{ $hero['cta'] }}</a></div>
 </section>
 
 <div class="wrap"><div class="stats">
@@ -22,7 +17,7 @@
 <section class="sec"><div class="wrap dean">
     <figure><img src="{{ $ph('dean') }}" width="587" height="869" alt="{{ $dean['name'] }} in academic dress"><figcaption><strong>{{ $dean['name'] }}</strong>{{ $dean['title'] }}</figcaption></figure>
     <div>
-        <h1>Welcome from the Dean</h1>
+        <h2>Welcome from the Dean</h2>
         @foreach($dean['body'] as $para)<p class="{{ $loop->first ? 'lead' : '' }}">{{ $para }}</p>@endforeach
         <a class="more" href="{{ route('page', 'about-us') }}">Read about the College</a>
     </div>

@@ -6,7 +6,7 @@ class PageController extends Controller
 {
     public function home()
     {
-        return view('home', ['slides' => config('university.slides'), 'news' => config('university.news')]);
+        return view('home', ['hero' => config('university.hero'), 'news' => config('university.news')]);
     }
 
     public function page(string $page)
