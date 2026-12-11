@@ -1,0 +1,1 @@
+<div class="ban"><img src="{{ asset('images/photos/' . $photo . '.webp') }}" alt=""><div class="wrap">@isset($crumb)<p class="crumb">{{ $crumb }}</p>@endisset<h1>{{ $title }}</h1>@isset($lead)<p class="ban-l">{{ $lead }}</p>@endisset</div></div>

@@ -1,0 +1,1 @@
+<section class="cta"><img src="{{ asset('images/photos/oath.webp') }}" alt="" loading="lazy"><div class="wrap"><h2>Ready to begin?</h2><p>Check the entry requirements and apply for the 2026/2027 session.</p><a class="btn" href="{{ route('page', 'admission') }}">See how to apply</a></div></section>
