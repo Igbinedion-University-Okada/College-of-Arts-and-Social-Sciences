@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Home')
 @section('content')
+@php $dean = config('university.dean'); $facs = config('university.faculties'); @endphp
 <section class="hero" aria-label="Featured">
     @foreach($slides as $k => $s)
     <div class="sl {{ $k ? '' : 'on' }}" data-img="{{ asset($s['img']) }}">
@@ -12,25 +13,37 @@
 </section>
 
 <div class="wrap stats">
-    <div><b>{{ count(config('university.faculties')) }}</b><span>Colleges and Faculties</span></div>
-    <div><b>{{ collect(config('university.faculties'))->sum(fn($f) => count($f['departments'])) }}</b><span>Departments</span></div>
-    <div><b>Accredited</b><span>Programmes</span></div>
-    <div><b>Okada</b><span>Edo State, Nigeria</span></div>
+    <div><b>{{ collect($facs)->sum(fn($f) => count($f['departments'])) }}</b><span>Departments</span></div>
+    <div><b>52+</b><span>Lecturers</span></div>
+    <div><b>NUC</b><span>Accredited Programmes</span></div>
+    <div><b>1999</b><span>Pioneer College</span></div>
 </div>
 
-<section class="sec"><div class="wrap">
-    <h2>Colleges, Faculties and Departments</h2><p class="sub">Find your department and learn more.</p>
+<section class="sec"><div class="wrap two">
+    <div>
+        <h2>Welcome from the Dean</h2>
+        @foreach($dean['body'] as $para)<p>{{ $para }}</p>@endforeach
+        <p><strong>{{ $dean['name'] }}</strong><br>{{ $dean['title'] }}</p>
+    </div>
+    <aside class="card"><h3>Quick Facts</h3>
+        <ul class="links"><li>Founded with the University in 1999</li><li>Arts and Social Sciences</li><li>All programmes NUC accredited</li><li>Postgraduate study from PGD to PhD</li></ul>
+        <a class="btn" href="{{ route('page', 'about-us') }}">About the College</a>
+    </aside>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+    <h2>Our Departments</h2><p class="sub">Find your department and learn more.</p>
     <div class="grid">
-    @foreach(config('university.faculties') as $fs => $f)
+    @foreach($facs as $fs => $f)
         <article class="card" id="{{ $fs }}"><h3>{{ $f['name'] }}</h3>
-            <ul class="links">@foreach($f['departments'] as $ds => $dn)<li><a href="{{ route('department', [$fs, $ds]) }}">{{ $dn }}</a></li>@endforeach</ul>
+            <ul class="links">@foreach($f['departments'] as $ds => $d)<li><a href="{{ route('department', [$fs, $ds]) }}">{{ $d['name'] }} ({{ $d['degree'] }})</a></li>@endforeach</ul>
         </article>
     @endforeach
     </div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-    <h2>News and Announcements</h2><p class="sub">Latest from around the university.</p>
+<section class="sec"><div class="wrap">
+    <h2>About the College</h2><p class="sub">A pioneer college of Igbinedion University, Okada.</p>
     <div class="grid">
     @foreach($news as $n)
         <article class="card"><span class="date">{{ $n['date'] }}</span><h3>{{ $n['title'] }}</h3><p>{{ $n['text'] }}</p></article>

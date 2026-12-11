@@ -65,3 +65,5 @@ h2{font-size:1.7rem;color:var(--navy);margin:0 0 8px}.sub{color:var(--mut);margi
 .err{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg)}
 .err img{width:96px;height:96px;margin:0 auto 12px}.err h1{font-size:4rem;color:var(--navy);line-height:1.1}.err p{color:var(--mut);margin:8px 0 6px}
 @media(max-width:560px){.brand img{height:42px}}
+.bul{list-style:disc;padding-left:22px;margin-bottom:16px}.bul li{margin-bottom:6px}.narrow h2{margin-top:26px}
+.staff li{padding:10px 0;border-bottom:1px solid #eef1f6}.staff strong{display:block;color:var(--navy)}.staff span{color:var(--mut);font-size:.95rem}
