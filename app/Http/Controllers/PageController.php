@@ -6,7 +6,7 @@ class PageController extends Controller
 {
     public function home()
     {
-        return view('home', ['slides' => config('university.slides'), 'news' => config('university.news')]);
+        return view('home', ['hero' => config('university.hero'), 'news' => config('university.news')]);
     }
 
     public function page(string $page)
@@ -20,6 +20,6 @@ class PageController extends Controller
     {
         $f = config("university.faculties.$faculty");
         abort_unless($f && isset($f['departments'][$dept]), 404);
-        return view('department', ['f' => $f, 'fs' => $faculty, 'name' => $f['departments'][$dept], 'cur' => $dept]);
+        return view('department', ['f' => $f, 'fs' => $faculty, 'd' => $f['departments'][$dept], 'cur' => $dept]);
     }
 }
