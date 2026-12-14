@@ -2,7 +2,7 @@
 @section('title', 'Home')
 @section('content')
 @php $dean = config('university.dean'); $facs = config('university.faculties'); $ph = fn ($n) => asset("images/photos/$n.webp"); @endphp
-<section class="hero">
+<section class="hero" style="--hero:url('{{ $ph($hero['photo']) }}')">
     <img src="{{ $ph($hero['photo']) }}" alt="{{ $hero['alt'] }}" fetchpriority="high">
     <div class="cap wrap"><h1 class="h">{{ $hero['title'] }}</h1><p>{{ $hero['text'] }}</p><a class="btn" href="{{ route('page', 'academics') }}">{{ $hero['cta'] }}</a></div>
 </section>
